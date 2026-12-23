@@ -13,7 +13,7 @@ Get the original working and find out what the project will ask of a change, bef
 3. **Build** it as the project builds a release, with its own flags. Note the exact commands and flags, because the benchmark needs them.
 4. **Run its whole test suite** on the untouched code. Note the count, and any test that already fails.
 5. **Read the submission rules.** That means the contributing guide, the pull request and issue templates, the CI configuration, and the license or contributor agreement.
-6. **Check the proof language's tools** by the "Is it ready" part of its file. If something slow has to be built, say how long it takes and start it now.
+6. **Check the proof language's tools** by the "Is it ready" part of its file. If one is missing, tell the user now. Don't install it yourself.
 
 ## The checklist
 

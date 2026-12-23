@@ -26,7 +26,7 @@ Claude works alone and stops for two things: your approval of the contract, and 
 
 For a full example and one for every skill, read [the tutorial](docs/tutorial.md).
 
-You need Linux on x86-64, git, `gh`, and [Rattle](https://github.com/anthropics/rattle) with its `rattle` and `antt` skills. Rattle takes hours to build the first time.
+You need Linux on x86-64, git, `gh`, and a working [Rattle](https://github.com/anthropics/rattle) with its `rattle` and `antt` skills.
 
 ## Skills
 

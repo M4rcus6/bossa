@@ -6,7 +6,7 @@ The results shown here are real. They come from [the H3 work](https://github.com
 
 ## Before you start
 
-You need Linux on x86-64, git, `gh`, and [Rattle](https://github.com/anthropics/rattle) with its `rattle` and `antt` skills. Start building Rattle first, because it takes hours. You can do everything up to the benchmark while it builds.
+You need Linux on x86-64, git, `gh`, and a working [Rattle](https://github.com/anthropics/rattle) with its `rattle` and `antt` skills.
 
 Make an empty folder, and start Claude in it with the pack:
 
@@ -261,4 +261,3 @@ The skills whose names start with `principle-` are short rules that the others r
 | Claude started at the wrong step | Type the step you want, such as `/bossa:port` |
 | The contract turns out to be wrong | `/bossa:contract B is wrong when the input is empty`. Later steps have to be done again. |
 | The time ran out with no proof | `/bossa:solve for 1 more hour, prove the simplest version first` |
-| Rattle isn't built yet | Do steps 1 to 4. They need only `antt`, the proof checker, which is built early on. |

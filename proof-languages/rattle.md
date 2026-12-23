@@ -17,8 +17,7 @@ If the `Skill` tool doesn't list them, read `skills/rattle/SKILL.md` and `skills
 
 ## Is it ready
 
-- Building Rattle takes four to six hours on 12 cores, and its README asks for 32 GiB of memory. It can be silent for an hour. Start it during **setup**.
-- It is ready once `rattle/build/rattle` exists in Rattle's repository. The proof checker, `rattle/build/cargo/release/antt`, comes much earlier, and is enough for **contract**.
+- Rattle has to be installed already. Its repository then has the compiler at `rattle/build/rattle` and the proof checker at `rattle/build/cargo/release/antt`. If either is missing, stop and tell the user. Don't build Rattle yourself.
 - The first `bazel build` in a project also proves the standard library, which takes minutes. Do it before you start the clock.
 
 ## A contract
