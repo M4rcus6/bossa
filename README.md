@@ -58,8 +58,7 @@ The other folders in `skills/` are helpers that these use.
 ## Change it
 
 - **Another proof language:** write a file like [proof-languages/rattle.md](proof-languages/rattle.md), and name it in `skills/bossa/SKILL.md`.
-- **A newer pstack:** run `scripts/copy-pstack.sh PSTACK_DIR`. It overwrites the copied skills, so don't edit those by hand.
-- **After any edit:** run `scripts/check.py`.
+- **The copied skills:** leave them as they are, so that a newer pstack can replace them.
 
 ## Credit
 

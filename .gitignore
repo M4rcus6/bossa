@@ -1,3 +1,4 @@
-# The plan that this pack was built from
+# The plan that this pack was built from, and the tools to maintain it
 /base.md
+/scripts/
 __pycache__/
