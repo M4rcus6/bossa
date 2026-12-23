@@ -8,11 +8,17 @@ The results shown here are real. They come from [the H3 work](https://github.com
 
 You need Linux on x86-64, git, `gh`, and a working [Rattle](https://github.com/anthropics/rattle) with its `rattle` and `antt` skills.
 
-Make an empty folder, and start Claude in it with the pack:
+Install the pack once:
+
+```sh
+claude plugin install bossa --marketplace M4rcus6/bossa
+```
+
+Make an empty folder, and start Claude in it:
 
 ```sh
 mkdir compact-cells && cd compact-cells
-claude --plugin-dir /path/to/this/pack
+claude
 ```
 
 ## The three commands to remember

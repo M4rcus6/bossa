@@ -12,11 +12,13 @@ You approve a contract that says what the code must do. Claude then makes the co
 
 ## Start
 
-Load the pack from its folder:
+Install the pack:
 
 ```sh
-claude --plugin-dir /path/to/this/folder
+claude plugin install bossa --marketplace M4rcus6/bossa
 ```
+
+This needs Claude Code 2.1.275 or later. To try your own changes to the pack, load it from its folder instead, with `claude --plugin-dir /path/to/this/folder`.
 
 Make an empty folder for the work, start Claude there, and type what you want:
 

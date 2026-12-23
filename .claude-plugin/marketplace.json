@@ -1,0 +1,14 @@
+{
+  "name": "bossa",
+  "description": "Bossa, a pack of Claude Code skills for proven and benchmarked improvements to open source projects.",
+  "owner": {
+    "name": "M4rcus6"
+  },
+  "plugins": [
+    {
+      "name": "bossa",
+      "source": "./",
+      "description": "Take an open source project from \"this could be better\" to a pull request, with a proof and a benchmark."
+    }
+  ]
+}
