@@ -21,15 +21,9 @@ mkdir compact-cells && cd compact-cells
 claude
 ```
 
-## The three commands to remember
+## The one command to remember
 
-```
-/bossa:bossa make compactCells in uber/h3 faster     start
-/bossa:bossa continue                                carry on, also in a new session
-/bossa:bossa where are we? don't change anything     look
-```
-
-`/bossa:bossa` picks the step and follows it. You can also type any step yourself, as in the full example below.
+Type `/bossa:bossa` and what you want, such as `/bossa:bossa make compactCells in uber/h3 faster`. It picks the step and follows it. To carry on later, type `/bossa:bossa continue` in the same folder. You can also type any step yourself, as in the full example below.
 
 Claude stops for two things only: your approval of the contract, and your yes before anything is public. Claude Code may still ask for permission to run commands, depending on your permission mode.
 
