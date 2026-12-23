@@ -8,7 +8,7 @@ You approve a contract that says what the code must do. Claude then makes the co
 
 **The proof covers the version in the proof language, not the port.** The port is tested, and the pull request has to say so.
 
-**This is an early version.** The method comes from one real run, [a pull request to H3](https://github.com/uber/h3/pull/1379), which was done before the pack existed. No project has gone through the whole pack yet.
+**This is an early version.** The method comes from one real run, [a pull request to H3](https://github.com/uber/h3/pull/1379), which was done before the pack existed.
 
 ## Install
 
