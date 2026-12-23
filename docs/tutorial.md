@@ -21,11 +21,13 @@ mkdir compact-cells && cd compact-cells
 claude
 ```
 
-## The one command to remember
+## How you work with it
 
-Type `/bossa:bossa` and what you want, such as `/bossa:bossa make compactCells in uber/h3 faster`. It picks the step and follows it. To carry on later, type `/bossa:bossa continue` in the same folder. You can also type any step yourself, as in the full example below.
+You take each step with its own command, in this order: `search`, `setup`, `contract`, `benchmark`, `solve`, `port`, `pr`. After each one, read what it left. Ask questions, or have it changed, and type the next command when you're happy with it. The better you steer the contract and the benchmark, the more the result is worth.
 
-Claude stops for two things only: your approval of the contract, and your yes before anything is public. Claude Code may still ask for permission to run commands, depending on your permission mode.
+Inside a step, Claude decides most things alone. It always waits for your approval of the contract, and for your yes before anything is public. Claude Code may still ask for permission to run commands, depending on your permission mode.
+
+If you'd rather not choose, type `/bossa:bossa` and what you want. It picks the right skill for you.
 
 ## The full example
 
