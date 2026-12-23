@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.png" alt="Bossa logo: a beach below a green mountain" width="160">
+
 # Bossa
 
 Skills for Claude Code that take an open source project from "this could be better" to a pull request, with a proof and a benchmark.
@@ -63,3 +65,5 @@ The other folders in `skills/` are helpers that these use.
 ## Credit
 
 All skills except the eight in the path, and the adapter in `docs/harness/`, are copied from [pstack](https://github.com/cursor/plugins/tree/main/pstack) 0.15.51 by Lauren Tan. The path skills are modeled on it. It is MIT licensed, and [LICENSE-pstack](LICENSE-pstack) has its license.
+
+The logo is based on photos by [Ben Tripp](https://unsplash.com/photos/copacabana-beach-ocean-waves-and-city-skyline-under-blue-sky-LphLcWRvXTU) and [Honorio](https://unsplash.com/photos/city-buildings-near-body-of-water-during-daytime-6AcC4emTBvw) on Unsplash, and [Rafael Arroyo](https://www.pexels.com/photo/scenic-aerial-view-of-rio-de-janeiro-coastline-36900642/) on Pexels.
