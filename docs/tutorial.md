@@ -83,7 +83,7 @@ Claude tags that commit `contract-approved`. After that, nobody edits the contra
 /bossa:benchmark mostly used for filling areas on a map, but don't skew too much to one input
 ```
 
-You get `bench/run.sh`, which prints one score. The original is 1.00, and lower is better. To change how much an input counts, edit the weights file before Claude tags the commit `benchmark-frozen`. To change it later, ask Claude to freeze it again, and don't compare old scores with new ones.
+You get `bench/run.sh`, which prints one score. The original is 1.00, and lower is better. The README in `bench/` says what Claude assumed and where to change it. Do that before Claude tags the commit `benchmark-frozen`. To change it later, ask Claude to freeze it again, and don't compare old scores with new ones.
 
 ### 5. Let it work
 
