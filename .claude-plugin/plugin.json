@@ -1,5 +1,10 @@
 {
   "name": "bossa",
   "version": "0.1.0",
-  "description": "Take an open source project from \"this could be better\" to a pull request, with a proof and a benchmark."
+  "description": "Take an open source project from \"this could be better\" to a pull request, with a proof and a benchmark.",
+  "author": {
+    "name": "M4rcus",
+    "url": "https://github.com/M4rcus6"
+  },
+  "license": "MIT"
 }
