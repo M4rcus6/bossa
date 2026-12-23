@@ -10,9 +10,9 @@ You approve a contract that says what the code must do. Claude then makes the co
 
 **This is an early version.** The method comes from one real run, [a pull request to H3](https://github.com/uber/h3/pull/1379), which was done before the pack existed. No project has gone through the whole pack yet.
 
-## Start
+## Install
 
-Install the pack:
+You need Linux on x86-64, git, `gh`, and a working [Rattle](https://github.com/anthropics/rattle) with its `rattle` and `antt` skills. Then install the pack:
 
 ```sh
 claude plugin install bossa --marketplace M4rcus6/bossa
@@ -20,34 +20,41 @@ claude plugin install bossa --marketplace M4rcus6/bossa
 
 This needs Claude Code 2.1.275 or later. To try your own changes to the pack, load it from its folder instead, with `claude --plugin-dir /path/to/this/folder`.
 
-Make an empty folder for the work, start Claude there, and type what you want:
+## Use it
+
+Make an empty folder for the work, and start Claude there. You take each step with its own command:
+
+| Step | Type | You get |
+| --- | --- | --- |
+| 1 | `/bossa:search uber/h3` | A short list of functions worth improving |
+| 2 | `/bossa:setup uber/h3 at v4.6.0` | The project built and tested, and a checklist of its rules |
+| 3 | `/bossa:contract compactCells replaces each full set of sibling cells by their parent` | Rival contracts that Claude tried to cheat, for you to choose from |
+| 4 | `/bossa:benchmark mostly used for filling areas on a map` | One score against the original, and what could mislead it |
+| 5 | `/bossa:solve for 1 hour` | The fastest version that has a proof |
+| 6 | `/bossa:port` | Code and tests in the project's own language |
+| 7 | `/bossa:pr` | A draft issue and pull request |
+
+After each step, read what it left. Ask questions, or have it changed, and then type the next command. If you already know the function, skip step 1.
+
+Claude always waits for your approval of the contract, and for your yes before anything is public.
+
+**[The tutorial](docs/tutorial.md)** goes through all seven steps on a real function, with the results and the questions worth asking.
+
+### Or let Claude pick
+
+`/bossa:bossa` picks the right skill for what you type, and goes from step to step by itself:
 
 ```
 /bossa:bossa make compactCells in uber/h3 faster
 ```
 
-Claude works alone and stops for two things: your approval of the contract, and your yes before anything is public. To carry on in a new session, type `/bossa:bossa continue` in the same folder.
+To carry on in a new session, type `/bossa:bossa continue` in the same folder.
 
-For a full example and one for every skill, read [the tutorial](docs/tutorial.md).
+## Other skills
 
-You need Linux on x86-64, git, `gh`, and a working [Rattle](https://github.com/anthropics/rattle) with its `rattle` and `antt` skills.
+You can use these at any time. Type each as `/bossa:<name>`.
 
-## Skills
-
-Type each as `/bossa:<name>`.
-
-| Path | What it does |
-| --- | --- |
-| `bossa` | Picks the right skill, and resumes |
-| `search` | Finds functions worth proving and benchmarking |
-| `setup` | Clones, builds and tests the project, and lists its rules |
-| `contract` | Writes the contract from your words, and tries to cheat it |
-| `benchmark` | Scores against the original, and tries to disprove the score |
-| `solve` | Prototypes freely, proves the candidates, and improves the score |
-| `port` | Turns the result into code and tests that the project would accept |
-| `pr` | Writes the issue and the pull request |
-
-| Any time | What it does |
+| Name | What it does |
 | --- | --- |
 | `sharpen` | Makes a task deeper, not bigger |
 | `reframe` | Finds the expert words for what you're building |
@@ -66,7 +73,7 @@ The other folders in `skills/` are helpers that these use.
 
 ## Credit
 
-Bossa builds on [pstack](https://github.com/cursor/plugins/tree/main/pstack) 0.15.51 by Lauren Tan. The eight path skills are new, and modeled on it. All other skills are copied from it.
+Bossa builds on [pstack](https://github.com/cursor/plugins/tree/main/pstack) 0.15.51 by Lauren Tan. The skills for the seven steps, and `bossa`, are new and modeled on it. All other skills are copied from it.
 
 Bossa is under the [MIT license](LICENSE). The parts from pstack are under [its own MIT license](LICENSE-pstack).
 
