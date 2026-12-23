@@ -14,28 +14,20 @@ Do not implement anything here. Read [the proof language's file](../../proof-lan
 
 ## Write
 
-1. **Say the promise in plain words,** from what the user told you. Use the original's documentation and code to fill the gaps.
-2. **Run the original on odd inputs:** empty, one item, duplicates, invalid values, mixed kinds, the largest sizes. Note where it breaks the promise. Those are findings, so report them and don't bend the contract to fit.
-3. **Write two to four rival contracts** that differ in something real, such as what input they accept, what order they promise, or how they treat errors. State what the result is, not how to compute it. Follow the proof language's file.
-4. **Check each one** with the proof language's tools, as far as they go without an implementation.
+- **Start from the user's words.** Say the promise plainly, and fill the gaps from the original's documentation and code.
+- **Learn what the original really does,** above all on odd input. Where it breaks the promise, report a finding, and don't bend the contract to fit.
+- **Offer a real choice.** Write rival contracts that differ in something the user would care about. State what the result is, not how to compute it.
+- **Check them** with the proof language's tools, as far as they go without an implementation.
 
 ## Cheat
 
-For each contract, act as a lazy or hostile programmer. Look for a wrong program that still meets it:
+Act as a lazy or hostile programmer, and look for a wrong program that still meets each contract. Try whatever could work. Fix the contract for every cheat that does, and try again.
 
-- return nothing, the input unchanged, or a constant
-- drop, repeat or reorder items
-- be right only on the inputs that a test would try
-- use an input that `requires` lets in and that makes the promise empty
-- stop early, crash, or never finish
-
-Then feed the contract real answers from the original, and the same answers with a mistake planted in each. It has to accept the first and refuse the second. A contract that never refused anything is untested.
-
-Fix the contract for every cheat that works, and try again.
+Then show that it can tell right from wrong. It has to accept real answers from the original, and refuse the same answers with a mistake planted in them. A contract that never refused anything is untested.
 
 ## Get it approved
 
-Show the user the rivals in one table: what each promises in plain words, what input it accepts, and what it costs to prove. Recommend one. Say what it leaves free, and where the original differs from it. Then stop and wait for a yes.
+Show the user the rivals side by side, in plain words: what each promises, what input it accepts, and what it costs to prove. Recommend one. Say what it leaves free, and where the original differs from it. Then stop and wait for a yes.
 
 After the yes, keep the chosen contract, move the others to `archive/`, commit, and run `git tag contract-approved`. From then on, nobody edits the contract or its specs. If a later step finds that it is wrong, come back here for a new approval.
 

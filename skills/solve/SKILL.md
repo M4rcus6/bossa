@@ -15,21 +15,19 @@ You own the score and the honesty of it. The contract and `bench/` are fixed, an
 1. Check that the tags `contract-approved` and `benchmark-frozen` exist. If one is missing, go back to that step.
 2. If there is no `CLAUDE.md`, copy [claude.md](../../claude.md) to it. Fill in `FUNCTION`, `HOURS` and `RATTLE`, which is the folder of Rattle's repository, correct the paths, and list by path what must not change. With no time given, use 1 hour, and say so. If there is one already, update its time and add what the user asks for now. Commit it.
 3. Read [the proof language's file](../../proof-languages/rattle.md), and call the skills it names.
-4. Note the time with `date`. Read the clock at each turn of the loop, and don't guess it.
+4. Note the time with `date`. Read the clock often, and don't guess it.
 5. Open `decisions.tsv` with the **show-me-your-work** skill. Read it before each attempt, and don't repeat one that failed.
 
-## Loop
+## Work
 
-1. **Find the limit.** Profile the best version, and name what bounds it. Each attempt starts from a reason, such as "each lookup divides, so use a mask".
-2. **Prototype** in whatever is quickest, without a proof. Change one thing. Settle the design here, because a change of design after the proof means proving it again.
-3. **Test** it against the original on random and odd inputs. Then score it.
-4. **Decide.** It is a candidate if every test passes and it beats the best proven score by more than the noise. Otherwise drop it, and log why.
-5. **Prove** the candidate, by the proof language's file. Independent lemmas can go to parallel subagents, each in its own folder.
-6. **Accept** it when the proof language's gate passes, the contract and `bench/` have not changed since their tags, and the score of the library built from the proved code still wins. Commit, and move the tag with `git tag -f proven-best`.
+How you search is up to you. Any algorithm, any tool, any order, and prototypes in any language. Only these are fixed:
 
-Get a simple version proved early. A plain proven version is worth more than a fast one without a proof.
+- **Know why.** Find what limits the best version, and give each attempt a reason. Log what happened to it.
+- **Prototype first.** Prototypes need no proof. Settle the design before you prove it, because changing it later means proving it again.
+- **Prove only candidates.** A candidate passes tests against the original on random and odd inputs, and beats the best proven score by more than the noise.
+- **Accept** a candidate when the proof language's gate passes, the contract and `bench/` have not changed since their tags, and the score of the library built from the proved code still wins. Commit, and move the tag with `git tag -f proven-best`.
 
-After several rejects in a row, change the kind of idea: the algorithm, the data layout, allocation, branches, then the instructions. If two fail for the same reason, use the **attack-the-premise** principle skill.
+Get a simple version proved early. A plain proven version is worth more than a fast one without a proof. When you are stuck, change the kind of idea, or use the **attack-the-premise** principle skill.
 
 Keep enough time for a full build, a last score and a commit.
 

@@ -16,10 +16,10 @@ Give your honest opinion first. Check that every row of the checklist has a resu
 
 ## Write
 
-Use the **technical-writing** skill. The project's own templates win over what follows.
+Use the **technical-writing** skill. The project's own templates and habits come first. Without them, choose the form that lets a reviewer understand the change in about a minute.
 
-- **`issue.md`** describes the problem and not your solution. Give the input that shows it, the numbers, and the cause.
-- **`pull_request.md`** takes a minute to read, in 40 lines at most. Use the headings `Why`, `What changed`, `Scope`, `Tradeoffs`, `Alternative` and `Verification`, and drop the empty ones. Offer the smaller change under `Alternative`, if there is one.
+- **`issue.md`** describes the problem and not your solution. Show the input, the numbers and the cause.
+- **`pull_request.md`** says why, what changed, what it costs, and how you checked it. If there is a smaller change, offer it.
 - **`README.md`** has the steps to submit, and the commit that the patches are for.
 
 Say this plainly:

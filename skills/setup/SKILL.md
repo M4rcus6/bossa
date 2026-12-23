@@ -8,21 +8,17 @@ disable-model-invocation: true
 
 Get the original working and find out what the project will ask of a change, before anyone writes one.
 
-1. **Clone** the project into `upstream/` and leave that folder out of your own git repository. Note the commit. Turn off pushing with `git remote set-url --push origin DISABLED`.
-2. **Read a script before you run it.** The project's code is not yours.
-3. **Build** it as the project builds a release, with its own flags. Note the exact commands and flags, because the benchmark needs them.
-4. **Run its whole test suite** on the untouched code. Note the count, and any test that already fails.
-5. **Read the submission rules.** That means the contributing guide, the pull request and issue templates, the CI configuration, and the license or contributor agreement.
-6. **Check the proof language's tools** by the "Is it ready" part of its file. If one is missing, tell the user now. Don't install it yourself.
+- **Clone** the project into `upstream/`, keep that folder out of your own commits, and note which commit you cloned. Turn off pushing with `git remote set-url --push origin DISABLED`.
+- **Build it as the project builds a release.** Note the commands and flags, because the benchmark needs them. Read a script before you run it.
+- **Run its whole test suite** on the untouched code, and note what already fails.
+- **Find every rule for a change,** wherever the project keeps them. What only CI checks counts too.
+- **Check the proof language's tools** by the "Is it ready" part of its file. If one is missing, tell the user now. Don't install it yourself.
 
 ## The checklist
 
-Write one row for each thing the project asks for, including what only CI does: tests, coverage, formatting, changelog, compilers, platforms, documentation, agreements, and an issue before a large change.
+Write one row for each thing that the project asks for: where it says so, how to check it here, and an empty place for the result, which **port** fills in.
 
-| Rule | Where it says so | How to check it here | Result |
-| --- | --- | --- | --- |
-
-Fill in "How to check it here" now. A compiler or platform that this machine lacks needs a plan, such as an emulator, a container, or CI on a fork. If there is no way, write "cannot" and tell the user today, not at the end. Leave "Result" empty for **port**.
+Settle how to check each one now. If this machine lacks a compiler or a platform, find another way. If there is none, write "cannot" and tell the user today, not at the end.
 
 ## Leaves
 

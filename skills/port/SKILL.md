@@ -10,34 +10,24 @@ The project gets its own language, its own style, and the smallest change that i
 
 Start with the checklist in `setup.md`. Update `upstream/` to the current main branch, and run its tests again before you change anything.
 
-## Start small
+## Find the smallest change worth having
 
-1. **Write the smallest change that could help,** even if it is two lines, and score it.
-2. **Then write the proved design** in the project's language, in its simplest form. Use the project's own helpers. Leave out a trick that isn't worth its lines.
-3. **Compare** them by lines added and score. Prefer the smaller one, unless the gain clearly pays for the rest. Keep the numbers, because a reviewer will ask.
+Write the port however suits the project. Before you settle, compare it with the smallest change that could help, even one of two lines, by size and score. Prefer the smaller one, unless the gain clearly pays for the rest. Keep the numbers, because a reviewer will ask.
 
 ## Keep the behavior
 
-The contract may leave free what users of the original rely on. Compare the port with the original on:
+The contract may leave free what users of the original rely on, such as errors, order, duplicates or memory. Find everything that a caller could notice. Keep all of it, or list each difference for the pull request.
 
-- error codes, and which error wins when several apply
-- the order of the result
-- duplicates, invalid values, zeros, and empty input
-- what is left in the buffers after an error
-- the number of allocations, and failed ones
-- 32-bit sizes and overflow
+## Earn the trust
 
-Keep all of it, or list each difference for the pull request.
+Test in whatever way fits, until you can show all of these on the final code:
 
-## Test it
+- **It agrees with the original** on a large number of random inputs, invalid ones too.
+- **The project's own tests cover it.** Plant bugs in the port, and see those tests catch them. New tests also pass on the untouched code, unless they show a bug that the change fixes.
+- **It is still faster** than the current main branch, with the project's own flags, and you know where it is slower.
+- **A reviewer can check the speed,** by the project's own means if it has any.
 
-1. **Fuzz** the port against the original, with valid and invalid input, until millions of cases agree. Run it with the sanitizers too.
-2. **Add tests to the project** in its own framework. They must pass on the untouched code as well, unless they show a bug that the change fixes.
-3. **Plant bugs** in the port. The project's tests, and not only your fuzzer, have to catch each one. Add a test for each that got through.
-4. **Add a benchmark** in the project's own framework, if it has one, so that a reviewer can check the speed.
-5. **Measure** again with the project's own flags, on every kind of input, against the current main branch.
-
-Any edit after this means running it all again.
+Any edit after this means showing it all again.
 
 ## Finish the checklist
 
@@ -47,6 +37,6 @@ Run the **interrogate** skill on the patch, or attack it yourself, and fix what 
 
 ## Leaves
 
-`port/`, with the patches against a named commit, tests first and then the change. The fuzzer and the commands to rerun it. The checklist in `setup.md`, filled in. Commit in your own repository only.
+`port/`, with the patches against a named commit, tests first and then the change. What you tested with, and the commands to rerun it. The checklist in `setup.md`, filled in. Commit in your own repository only.
 
 Next is **pr**.

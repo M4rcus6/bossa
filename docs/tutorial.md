@@ -35,7 +35,7 @@ Claude stops for two things only: your approval of the contract, and your yes be
 /bossa:search uber/h3
 ```
 
-You get `search.md`, with up to five functions and one recommendation. It also says whether the project merges pull requests from outside. If you already know the function, skip this step.
+You get `search.md`, with a short list of functions and one recommendation. It also says whether the project merges pull requests from outside. If you already know the function, skip this step.
 
 For `compactCells`, the reason was a slow case. H3 took 0.8 ms for 4,095 cells that are far apart, and 56.6 ms for 4,096.
 
